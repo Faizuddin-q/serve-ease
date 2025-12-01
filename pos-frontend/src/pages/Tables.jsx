@@ -11,7 +11,7 @@ const Tables = () => {
   const [status, setStatus] = useState("all");
 
     useEffect(() => {
-      document.title = "POS | Tables"
+      document.title = "ServeEase | Tables"
     }, [])
 
   const { data: resData, isError } = useQuery({
@@ -57,7 +57,7 @@ const Tables = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-5 gap-3 px-16 py-4 h-[650px] overflow-y-scroll scrollbar-hide">
+      <div className="grid grid-cols-5 gap-3 px-2 py-4  overflow-y-scroll scrollbar-hide">
         {resData?.data.data.map((table) => {
           return (
             <TableCard

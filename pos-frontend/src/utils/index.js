@@ -19,8 +19,14 @@ export const getBgColor = () => {
 export const getAvatarName = (name) => {
   if(!name) return "";
 
-  return name.split(" ").map(word => word[0]).join("").toUpperCase();
-
+  const trimmedName = name.trim();
+  const nameParts = trimmedName.split(" ").filter(part => part.length > 0);
+  
+  if(nameParts.length > 1) {
+    return (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase();
+  }
+  
+  return trimmedName.substring(0, 2).toUpperCase();
 }
 
 export const formatDate = (date) => {

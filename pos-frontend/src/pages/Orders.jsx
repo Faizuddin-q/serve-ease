@@ -11,7 +11,7 @@ const Orders = () => {
   const [status, setStatus] = useState("all");
 
     useEffect(() => {
-      document.title = "POS | Orders"
+      document.title = "ServeEase | Orders"
     }, [])
 
   const { data: resData, isError } = useQuery({
@@ -26,8 +26,16 @@ const Orders = () => {
     enqueueSnackbar("Something went wrong!", {variant: "error"})
   }
 
+  const filteredOrders = resData?.data?.data?.filter((order) => {
+    if (status === "all") return true;
+    if (status === "progress") return order.orderStatus === "In Progress";
+    if (status === "ready") return order.orderStatus === "Ready";
+    if (status === "completed") return order.orderStatus === "Completed";
+    return true;
+  }) || [];
+
   return (
-    <section className="bg-[#1f1f1f]  h-[calc(100vh-5rem)] overflow-hidden">
+    <section className="bg-[#1f1f1f] h-[calc(100vh-5rem)] pb-16 overflow-y-scroll scrollbar-hide">
       <div className="flex items-center justify-between px-10 py-4">
         <div className="flex items-center gap-4">
           <BackButton />
@@ -51,10 +59,10 @@ const Orders = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 px-16 py-4 overflow-y-scroll scrollbar-hide">
+      <div className="grid grid-cols-3 gap-3 px-2 py-4 overflow-y-scroll scrollbar-hide">
         {
-          resData?.data.data.length > 0 ? (
-            resData.data.data.map((order) => {
+          filteredOrders.length > 0 ? (
+            filteredOrders.map((order) => {
               return <OrderCard key={order._id} order={order} />
             })
           ) : <p className="col-span-3 text-gray-500">No orders available</p>
