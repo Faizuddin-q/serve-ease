@@ -7,7 +7,7 @@ import Login from "../components/auth/Login";
 const Auth = () => {
 
   useEffect(() => {
-    document.title = "POS | Auth"
+    document.title = "ServeEase | Auth"
   }, [])
 
   const [isRegister, setIsRegister] = useState(false);

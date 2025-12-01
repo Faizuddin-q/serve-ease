@@ -11,7 +11,7 @@ import { useSelector } from "react-redux";
 const Menu = () => {
 
     useEffect(() => {
-      document.title = "POS | Menu"
+      document.title = "ServeEase | Menu"
     }, [])
 
   const customerData = useSelector((state) => state.customer);
